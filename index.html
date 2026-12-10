@@ -15,6 +15,7 @@
         <a href="#education">Освіта</a>
         <a href="#experience">Досвід</a>
         <a href="#skills">Навички</a>
+        <button type="button" id="toggle-theme">Змінити тему</button>
       </nav>
     </header>
     <main class="layout">
@@ -37,9 +38,29 @@
           <li>Git: відстеження змін і коміти.</li>
         </ul>
       </section>
+      <section class="card wide" aria-labelledby="reviews-title">
+        <h2 id="reviews-title">Відгуки</h2>
+        <p>Навчальні дані JSONPlaceholder, не реальні рекомендації.</p>
+        <p id="reviews-status" role="status">Завантаження…</p>
+        <ul class="reviews" id="reviews"></ul>
+      </section>
     </main>
     <footer>
       <p><a href="#top" id="back-link">На початок сторінки</a></p>
+      <details><summary>Дані браузера (збережено лише на цьому пристрої)</summary><dl id="browser-info"></dl></details>
     </footer>
+    <dialog id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Зворотний зв’язок</h2>
+      <form id="contact-form" method="post">
+        <label>Ім’я <input name="name" required maxlength="100" autocomplete="name"></label>
+        <label>Email <input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+        <label>Телефон <input type="tel" name="phone" required maxlength="35" autocomplete="tel"></label>
+        <label>Повідомлення <textarea name="message" required maxlength="2000" rows="4"></textarea></label>
+        <button type="submit">Надіслати</button>
+        <button type="button" id="close-contact">Закрити</button>
+        <p id="contact-status" role="status"></p>
+      </form>
+    </dialog>
+    <script type="module" src="./app.js"></script>
   </body>
 </html>

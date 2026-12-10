@@ -17,3 +17,18 @@ li+li{margin-block-start:.35rem}
 footer{padding-left:0;padding-right:0}
 @media(max-width:1000px){header,main,footer{margin-inline:1.15rem}}
 @media(max-width:650px){#top{margin-block:1rem}.layout{grid-template-columns:minmax(0,1fr)}#experience{grid-column:auto}}
+[data-theme="dark"]{color-scheme:dark;--paper:#0e192a;--ink:#e0ebfa;--accent:#91d3ff;--card:#18273d}
+button{font:inherit;cursor:pointer}
+nav button{padding:.32rem .75rem;border:1px solid #8099b4;border-radius:99px;color:white;background:transparent}
+.wide{grid-column:1/-1}
+.reviews{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:.6rem}
+.reviews li{padding:1rem;border:1px solid #8798af;border-radius:.75rem;overflow-wrap:anywhere}
+details{margin:.85rem 0;overflow-wrap:anywhere}
+details dt{font-weight:650}
+details dd{margin:0 0 .4rem}
+dialog{width:min(94vw,30rem);padding:1.3rem;border:1px solid #8798af;border-radius:1rem;background:var(--card);color:var(--ink);max-height:90vh}
+dialog::backdrop{background:#0b1620ad}
+dialog form{display:grid;gap:.65rem}
+dialog label{display:grid;gap:.2rem}
+dialog input,dialog textarea,dialog select{font:inherit;padding:.40rem;border:1px solid #8798af;border-radius:.4rem;background:var(--paper);color:var(--ink);width:100%}
+dialog button{padding:.4rem .8rem;border-radius:.45rem;border:1px solid #8798af;background:var(--paper);color:var(--ink)}
