@@ -1,0 +1,48 @@
+name: Deploy both CV versions to Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Build React
+        run: |
+          npm ci --prefix lab_2_react
+          npm --prefix lab_2_react run build -- --base="/${GITHUB_REPOSITORY#*/}/react/"
+      - name: Assemble both versions
+        run: |
+          mkdir -p _site/react
+          cp index.html styles.css app.js common.js config.js _site/
+          cp -R lab_2_react/dist/. _site/react/
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
