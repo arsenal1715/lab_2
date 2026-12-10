@@ -1,3 +1,2 @@
-// Надайте реальний ідентифікатор форми Formspree, напр. /f/abcdefgh.
-// В обох версіях сайту використовується одна адреса.
-export const FORM_ENDPOINT = ''
+// Навчальна форма Formspree; персональних даних тут немає.
+export const FORM_ENDPOINT = 'https://formspree.io/f/mqpbeoro'
