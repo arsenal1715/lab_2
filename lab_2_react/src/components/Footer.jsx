@@ -15,6 +15,7 @@ export default function Footer({ readBrowserInfo }) {
         <summary>Дані браузера (збережено лише на цьому пристрої)</summary>
         <dl>{Object.entries(info).map(([key, value]) => <Fragment key={key}><dt className="mt-2 font-semibold">{key}</dt><dd>{String(value)}</dd></Fragment>)}</dl>
       </details>
+      <p className="mt-3">Опубліковано через GitHub Pages</p>
     </footer>
   )
 }
