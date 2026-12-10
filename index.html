@@ -4,30 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Резюме — Кузьма Ростислав</title>
+    <link rel="stylesheet" href="./styles.css">
+    <style>h2 { letter-spacing: -0.02em; }</style>
   </head>
   <body>
     <header id="top">
-      <h1>Кузьма Ростислав</h1>
+      <h1 style="letter-spacing: -0.035em">Кузьма Ростислав</h1>
       <p>Студент другого курсу, напрям кібербезпеки</p>
       <nav aria-label="Розділи резюме">
-        <a href="#education">Освіта</a> |
-        <a href="#experience">Досвід</a> |
+        <a href="#education">Освіта</a>
+        <a href="#experience">Досвід</a>
         <a href="#skills">Навички</a>
       </nav>
     </header>
-    <main>
-      <section id="education">
+    <main class="layout">
+      <section class="card" id="education">
         <h2>Освіта</h2>
         <p><a href="https://lpnu.ua/">Національний університет «Львівська політехніка»</a>.</p>
       </section>
-      <section id="experience">
+      <section class="card" id="experience">
         <h2>Досвід</h2>
         <ul>
           <li>Навчальні проєкти: база даних АТС підприємства в MySQL та аналіз записів CVE за допомогою Python.</li>
           <li>Робота у сфері обслуговування: спілкування з гостями та командна робота.</li>
         </ul>
       </section>
-      <section id="skills">
+      <section class="card" id="skills">
         <h2>Навички</h2>
         <ul>
           <li>HTML: семантична розмітка та навігація.</li>

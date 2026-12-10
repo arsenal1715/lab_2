@@ -2,14 +2,13 @@ import { Fragment } from 'react'
 
 export default function Header({ name, subtitle, navigation }) {
   return (
-    <header id="top">
-      <h1>{name}</h1>
-      <p>{subtitle}</p>
-      <nav aria-label="Розділи резюме">
-        {navigation.map(({ id, label }, index) => (
+    <header id="top" className="mx-auto max-w-5xl rounded-3xl bg-slate-900 px-6 py-8 text-white shadow-lg sm:px-10">
+      <h1 className="text-3xl font-bold tracking-tight sm:text-5xl">{name}</h1>
+      <p className="mt-3 text-slate-300">{subtitle}</p>
+      <nav className="mt-6 flex flex-wrap gap-2" aria-label="Розділи резюме">
+        {navigation.map(({ id, label }) => (
           <Fragment key={id}>
-            {index > 0 && ' | '}
-            <a href={'#' + id}>{label}</a>
+            <a className="rounded-full border border-slate-500 px-3 py-1 text-sm hover:bg-sky-900 focus-visible:outline-2 focus-visible:outline-amber-300" href={'#' + id}>{label}</a>
           </Fragment>
         ))}
       </nav>
